@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>code-tracert</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">⤳</span> code-tracert</div>
+    <div class="project-bar">
+      <select id="projectSelect" title="Project"></select>
+      <button id="addProjectBtn" class="ghost">+ Project</button>
+      <button id="removeProjectBtn" class="ghost danger-text" title="Remove this project from the list (files are not touched)">Remove</button>
+    </div>
+    <div class="analyse-bar">
+      <button id="analyseBtn" class="primary">Analyse</button>
+      <button id="fullBtn" class="ghost" title="Re-parse every file, ignoring fingerprints">Full re-analysis</button>
+      <span id="status" class="muted status"></span>
+    </div>
+  </header>
+
+  <div id="empty" class="empty" hidden>
+    <div class="empty-card">
+      <h2>Trace your code from start to end</h2>
+      <p class="muted">Add a project folder. code-tracert lists its entry points (routes, events, pages, startup files) and lets you trace any of them forward to what they call, or backward to what calls them.</p>
+      <button id="emptyAddBtn" class="primary">+ Add a project</button>
+    </div>
+  </div>
+
+  <main id="main" class="layout" hidden>
+    <aside class="sidebar">
+      <input id="searchInput" type="search" placeholder="Search functions, routes, files…" autocomplete="off">
+      <div id="sideList" class="side-list"></div>
+    </aside>
+
+    <section class="trace-panel">
+      <div id="traceHeader" class="trace-header"></div>
+      <div class="trace-toolbar">
+        <div class="seg" role="group" aria-label="Direction">
+          <button data-dir="forward" class="active" title="What this leads to">Forward →</button>
+          <button data-dir="backward" title="What leads here">← Backward</button>
+        </div>
+        <div class="between-bar">
+          <button id="setStartBtn" class="ghost small">Set as start</button>
+          <button id="setEndBtn" class="ghost small">Set as end</button>
+          <span id="betweenInfo" class="muted small-text"></span>
+          <button id="betweenBtn" class="small" disabled>Trace between</button>
+          <button id="betweenClearBtn" class="ghost small" hidden>Clear</button>
+        </div>
+      </div>
+      <div class="legend muted">
+        <span><i class="line sure"></i> sure link</span>
+        <span><i class="line possible"></i> possible link</span>
+        <span>↻ already shown above</span>
+        <span>Double-click a row to trace from it</span>
+      </div>
+      <div id="tree" class="tree"></div>
+    </section>
+
+    <section class="source-panel">
+      <div id="sourceHeader" class="source-header muted">Select a row to see its code</div>
+      <div id="unresolved" class="unresolved" hidden></div>
+      <pre id="source" class="source"></pre>
+    </section>
+  </main>
+
+  <dialog id="addDialog">
+    <form method="dialog" id="addForm">
+      <h3>Add a project</h3>
+      <label>Folder
+        <span class="row">
+          <input id="addRoot" required placeholder="C:\path\to\project" spellcheck="false">
+          <button type="button" id="browseBtn" class="ghost">Browse…</button>
+        </span>
+      </label>
+      <label>Name <input id="addName" placeholder="Defaults to the folder name"></label>
+      <label class="check"><input type="checkbox" id="addAnalyse" checked> Analyse after adding</label>
+      <p id="addError" class="error" hidden></p>
+      <div class="actions">
+        <button type="button" id="addCancel" class="ghost">Cancel</button>
+        <button type="submit" id="addSubmit" class="primary">Add project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

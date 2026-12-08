@@ -1,0 +1,15 @@
+{
+  "name": "code-tracert",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trace references through a codebase from the start of a flow to its end (demo foundation)",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "analyse": "node engine/cli.js analyse"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "sample-shop",
+  "private": true,
+  "description": "Small Express + HTML + React sample for code-tracert to analyse (not meant to be run)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" }
+}

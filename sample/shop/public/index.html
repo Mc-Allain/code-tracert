@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sample shop</title>
+  <script src="app.js"></script>
+</head>
+<body>
+  <h1>Products</h1>
+  <button id="refresh" onclick="loadProducts()">Refresh</button>
+  <ul id="list"></ul>
+
+  <form action="/api/products" method="post">
+    <input name="name" placeholder="New product">
+    <button type="submit">Add</button>
+  </form>
+
+  <script>
+    function clearList() {
+      document.getElementById('list').innerHTML = '';
+    }
+  </script>
+  <button onclick="clearList(); showMessage('Cleared')">Clear</button>
+</body>
+</html>
